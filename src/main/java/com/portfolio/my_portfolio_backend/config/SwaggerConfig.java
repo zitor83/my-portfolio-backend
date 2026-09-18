@@ -16,7 +16,7 @@ public class SwaggerConfig {
                         .version("1.0")
                         .description("Documentación interactiva del Backend de mi portfolio. Construido con Spring Boot y PostgreSQL.")
                         .contact(new Contact()
-                                .name("Jorge Ortiz")
+                                .name("José Ortiz")
                                 .url("https://jortiz.dev")));
     }
 }
