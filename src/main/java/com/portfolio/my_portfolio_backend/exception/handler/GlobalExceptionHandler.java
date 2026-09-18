@@ -5,6 +5,7 @@ import com.portfolio.my_portfolio_backend.exception.ValidationException;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @ControllerAdvice
 public class  GlobalExceptionHandler {

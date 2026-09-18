@@ -1,117 +1,389 @@
-# 🚀 Mi Portfolio Personal
+# 🚀 My Portfolio Backend
 
-[![DigitalOcean](https://img.shields.io/badge/DigitalOcean-Deployed-blue?style=for-the-badge&logo=digitalocean&logoColor=white)](https://jortiz.dev)
-[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white)]()
-[![Java](https://img.shields.io/badge/Java-21-orange?style=for-the-badge&logo=openjdk)]()
-[![Spring Boot](https://img.shields.io/badge/Spring_Boot-3-green?style=for-the-badge&logo=springboot)]()
-[![Groq AI](https://img.shields.io/badge/AI_Moderation-Groq_Llama_3.1-f55036?style=for-the-badge)]()
-[![GitHub Actions](https://img.shields.io/badge/CI%2FCD-GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)]()
-[![Swagger](https://img.shields.io/badge/-Swagger-%23Clojure?style=for-the-badge&logo=swagger&logoColor=white)]()
+Backend desarrollado con **Java 21 y Spring Boot 4** como proyecto técnico y demostrativo orientado al desarrollo Backend, APIs REST, persistencia, seguridad, testing e integración con IA.
 
-Bienvenido al repositorio de mi portfolio profesional. Este proyecto es una aplicación web dinámica diseñada para mostrar mi trayectoria, habilidades y proyectos. Está construida sobre una arquitectura backend robusta y desplegada en un entorno de producción real.
+> **Nota:** este repositorio es un proyecto técnico y demostrativo. No es el backend que actualmente sirve mi portfolio web principal, disponible en [jortiz.dev](https://jortiz.dev/).
 
 ---
 
-### 🟢 DEMO EN VIVO
-Explora la aplicación y la arquitectura backend directamente:
+## 🌐 Demo
 
-* 👉 **Website Principal:** [https://jortiz.dev](https://jortiz.dev)
-* 👉 **Documentación API (Swagger):** [https://jortiz.dev/swagger-ui/index.html](https://jortiz.dev/swagger-ui/index.html)
+* **Aplicación:** https://jortiz-backen-api.onrender.com
+* **Swagger UI:** https://jortiz-backen-api.onrender.com/swagger-ui/index.html
+* **Portfolio principal:** https://jortiz.dev/
+* **Repositorio:** [GitHub](https://github.com/zitor83/my-portfolio-backend)
 
-> ⚡ **Rendimiento en Producción:**
-> El proyecto está alojado en infraestructura propia (VPS), garantizando **alta disponibilidad (24/7)** y tiempos de respuesta óptimos, dejando atrás las limitaciones de las capas gratuitas (PaaS).
-
----
-
-## 💡 Contexto y Motivación del Proyecto
-
-### ¿Por qué Java y Spring Boot para un Portfolio?
-Construir una web personal con un backend completo en Java podría parecer excesivo cuando una página estática cumpliría la misma función visual. Sin embargo, **el objetivo de este proyecto es demostrar el código y la arquitectura que lo sustentan**.
-
-He diseñado esta aplicación como un **entorno de práctica y demostración real** para:
-
-1. **Aplicar Arquitectura Empresarial:** Uso de patrones MVC, DTOs y capas de servicio en un entorno controlado.
-2. **Gestionar Datos Reales:** Persistencia, relaciones SQL y optimización de consultas, yendo más allá de la teoría.
-3. **Seguridad y DevOps:** Administración de servidores Linux, contenerización con Docker, configuración de proxies inversos, certificados SSL y pipelines CI/CD.
-4. **Diseño de APIs Profesionales:** Creación y documentación de una API RESTful pública y consumible, aplicando estándares *stateless* y autenticación híbrida.
-5. **Integración de IA:** Conexión con modelos de lenguaje (LLMs) para automatizar la moderación en tiempo real.
-
-Este portfolio es mi carta de presentación como **Backend & Software Developer**.
+La aplicación está desplegada actualmente en **Render**. Al utilizar una infraestructura gratuita, el servicio puede suspenderse después de un periodo de inactividad y necesitar unos segundos para volver a estar disponible.
 
 ---
 
-## 🔐 Arquitectura de Seguridad: Híbrida y Segura
+## 🎯 Objetivo
 
-Para garantizar la protección de los datos y demostrar buenas prácticas en el diseño de APIs, la aplicación implementa **Spring Security 6** con un enfoque híbrido. Esto permite dar soporte tanto a clientes web tradicionales como a integraciones REST.
+El proyecto nació como backend para gestionar dinámicamente los contenidos de un portfolio personal.
 
-* **Seguridad Web (Stateful - MVC):** El panel de administración utiliza autenticación basada en sesiones (`formLogin`). Esto permite gestionar el portfolio visualmente de forma segura, manteniendo activa la protección contra ataques CSRF en todas las vistas web.
-* **Seguridad API (Stateless - REST):** Las rutas bajo `/api/**` operan sin estado. Se desactiva la creación de sesiones y la protección CSRF (necesario para el estándar REST). Las operaciones de lectura (`GET`) son públicas, mientras que las acciones destructivas (`POST`, `PUT`, `DELETE`) están protegidas mediante **HTTP Basic Authentication**.
+Además de servir contenido web mediante **Spring MVC + Thymeleaf**, incorpora una API REST para gestionar diferentes recursos y funcionalidades relacionadas con persistencia, seguridad, validación, testing e integración con servicios externos.
 
-Esta dualidad asegura que el contenido de producción sea inmutable para visitantes anónimos, pero mantiene la API completamente accesible y funcional para integraciones o testing.
-
----
-
-## 🤖 Moderación de Contenido con Inteligencia Artificial (LLM)
-
-El portfolio incluye un **Libro de Visitas** interactivo. Para mantener el espacio libre de spam y contenido tóxico sin requerir moderación manual, he integrado la **API de Groq (Llama 3.1)**.
-
-* **Validación Síncrona:** Antes de persistir cualquier comentario en PostgreSQL, el backend consulta a la IA para analizar el texto. Si se detecta contenido inapropiado, la transacción se cancela automáticamente.
-* **Prompt Engineering:** La IA está configurada para tolerar lenguaje informal y abreviaturas, pero bloquea de forma estricta insultos, faltas de respeto o intentos de inyección de código.
-* **Paginación Server-Side:** Para manejar un alto volumen de comentarios de forma eficiente, se utiliza la interfaz `Pageable` de Spring Data, sirviendo los datos al frontend en bloques optimizados.
+Actualmente se mantiene como un proyecto técnico que refleja diferentes conocimientos y tecnologías trabajadas durante mi formación y evolución como desarrollador Backend.
 
 ---
 
-## 📖 API REST y Documentación Interactiva (Swagger)
+## 🏗️ Arquitectura
 
-Los datos del proyecto se exponen a través de una API RESTful diseñada bajo estándares de la industria. Para facilitar su consumo, integra **Swagger UI / OpenAPI 3.1**.
+El proyecto utiliza una **arquitectura por capas convencional**, organizada principalmente en:
 
-* **Documentación Viva:** Accesible desde la propia web (sección "💻 API Docs").
-* **Estructura RESTful:** Endpoints clasificados lógicamente con uso correcto de verbos y códigos de estado HTTP.
-* **Esquemas Detallados:** Uso de `@Schema` en los DTOs para documentar ejemplos de peticiones y respuestas.
-* **Testing Integrado:** Permite ejecutar peticiones `GET` directamente desde el navegador para comprobar la persistencia de datos en tiempo real.
+```text
+Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+PostgreSQL
+```
+
+La estructura principal incluye:
+
+```text
+controller/
+├── web/
+└── api/
+
+service/
+repository/
+model/
+dto/
+mapper/
+config/
+exception/
+```
+
+El proyecto **no implementa Clean Architecture de forma estricta**, sino una arquitectura tradicional por capas.
+
+Conviven dos tipos de interacción:
+
+* **Aplicación web MVC** mediante Spring MVC y Thymeleaf.
+* **API REST** mediante controladores REST.
+
+---
+
+## ✨ Funcionalidades
+
+### Portfolio dinámico
+
+Gestión de diferentes elementos del portfolio:
+
+* Información personal.
+* Experiencia profesional.
+* Formación académica.
+* Habilidades.
+* Proyectos.
+
+Estos contenidos pueden gestionarse desde la aplicación web mediante operaciones CRUD protegidas.
+
+### Guestbook
+
+Sistema de mensajes para el portfolio con:
+
+* Validación de formularios.
+* Honeypot para reducir spam automatizado.
+* Moderación mediante IA.
+* Estados `APPROVED`, `REJECTED` y `PENDING`.
+* Publicación únicamente de mensajes aprobados.
+* Paginación de mensajes.
+
+La paginación utiliza `Pageable` y actualmente muestra **3 mensajes por página**.
+
+### Gestión de imágenes
+
+Los proyectos pueden incluir imágenes almacenadas mediante un servicio de almacenamiento local.
+
+Los nombres de los archivos se generan utilizando UUID para evitar colisiones.
 
 ---
 
-## 🛠️ Tecnologías y Arquitectura
+## 🔐 Seguridad
 
-### ☁️ Infraestructura y DevOps (Producción)
-* **VPS (DigitalOcean):** Servidor Linux (Ubuntu).
-* **Docker & Docker Compose:** Contenerización de servicios.
-* **Nginx:** Proxy Inverso.
-* **Let's Encrypt (Certbot):** Certificados SSL (HTTPS).
-* **GitHub Actions:** CI/CD para despliegue continuo.
-* **Gestión de Secretos:** `.env` y GitHub Secrets.
+La seguridad se implementa mediante **Spring Security**.
 
-### ⚙️ Backend (Core)
-* **Java 21:** LTS actual.
-* **Spring Boot 3:** Framework principal.
-* **Spring Security 6:** Autenticación híbrida y protección de rutas.
-* **Springdoc OpenAPI:** Documentación de la API.
-* **Spring Data JDBC:** Persistencia de datos nativa y segura con `JdbcTemplate`.
-* **PostgreSQL:** Base de datos relacional.
-* **Lombok:** Reducción de código repetitivo.
+### Aplicación web
 
-### 🤖 Integraciones y Testing
-* **Groq API:** Consumo de LLMs mediante `RestClient`.
-* **JUnit 5 & Mockito:** Pruebas unitarias e integración.
+* Login mediante formulario.
+* Autenticación basada en sesión HTTP.
+* Contraseñas protegidas mediante **BCrypt**.
+* Logout con invalidación de sesión.
+* Protección CSRF para la aplicación web.
+* Operaciones de administración protegidas mediante autenticación.
 
-### 🎨 Frontend
-* **Thymeleaf & Spring Security Dialect:** Renderizado Server-Side.
-* **HTML5 & CSS3:** Diseño responsivo (Grid/Flexbox) sin frameworks pesados.
+### API REST
+
+Las operaciones de lectura son públicas:
+
+```text
+GET /api/**
+```
+
+Las operaciones de escritura requieren autenticación:
+
+```text
+POST   /api/**
+PUT    /api/**
+DELETE /api/**
+```
+
+La API utiliza **HTTP Basic Authentication** para las operaciones protegidas.
+
+La aplicación no utiliza actualmente una configuración estrictamente stateless mediante `SessionCreationPolicy.STATELESS`, ya que la misma configuración de seguridad soporta tanto la aplicación web basada en sesión como la API protegida mediante HTTP Basic.
+
+---
+
+## 🗄️ Persistencia
+
+La aplicación utiliza **PostgreSQL** como base de datos.
+
+La mayor parte de los repositorios utilizan:
+
+* `JdbcTemplate`
+* SQL manual.
+* `RowMapper`.
+* `GeneratedKeyHolder`.
+
+El sistema de guestbook utiliza **Spring Data JDBC**.
+
+La base de datos contiene tablas relacionadas con:
+
+```text
+personal_info
+skills
+educations
+experiences
+projects
+users
+guestbook_messages
+```
+
+La inicialización de la base de datos se realiza mediante:
+
+```text
+schema.sql
+data.sql
+```
+
+El proyecto no utiliza actualmente JPA/Hibernate, Flyway ni Liquibase.
 
 ---
 
-## 📅 Roadmap de Desarrollo
+## 🤖 Integración con IA
 
-* ✅ **Infraestructura:** VPS, Docker, Nginx, HTTPS y CI/CD.
-* ✅ **Core:** Arquitectura MVC y PostgreSQL.
-* ✅ **Seguridad:** Spring Security 6, configuración híbrida (Web Stateful + API Stateless).
-* ✅ **API REST:** Separación `/web` vs `/api` y documentación con Swagger.
-* ✅ **Módulo de Proyectos:** CRUD completo con gestión de imágenes.
-* ✅ **Módulo de Habilidades:** Mapeo de DTOs y persistencia de ordenamiento (`ORDER BY`).
-* ✅ **Libro de Visitas:** Paginación Server-Side y moderación IA en tiempo real.
-* ✅ **Calidad de Código:** Refactorización a `JdbcTemplate` con transacciones seguras (`@Transactional`).
-* ⏳ **Demo Interactiva:** Implementación de un usuario "Guest" con permisos restringidos para probar endpoints protegidos en la API. *(En progreso)*
+El proyecto integra un servicio externo de IA para la moderación de mensajes del guestbook.
+
+La integración se encuentra en:
+
+```text
+ModerationService
+```
+
+Se utiliza:
+
+* `RestClient`
+* API compatible con OpenAI de **Groq**
+* Modelo `llama-3.1-8b-instant`
+
+La clave de API se configura mediante:
+
+```text
+GROQ_API_KEY
+```
+
+La moderación se realiza antes de almacenar el mensaje.
+
+El comportamiento es:
+
+```text
+APPROVED  → se almacena y publica
+REJECTED  → no se almacena
+PENDING   → se almacena pendiente de revisión
+```
+
+Si se produce un error durante la comunicación con el servicio de IA, el mensaje pasa a estado `PENDING`.
 
 ---
-*Desarrollado por José Antonio Ortiz Sánchez*
+
+## 📡 API REST
+
+La aplicación dispone de una API REST para diferentes recursos:
+
+```text
+/api/personal-info
+/api/projects
+/api/experience
+/api/education
+/api/skills
+```
+
+Las operaciones `GET` son públicas y las operaciones de modificación requieren autenticación.
+
+La API está documentada mediante **OpenAPI 3.1** y **Springdoc OpenAPI 2.8.5**.
+
+### Swagger UI
+
+La documentación interactiva está disponible en:
+
+https://jortiz-backen-api.onrender.com/swagger-ui/index.html
+
+También se puede consultar el documento OpenAPI directamente:
+
+https://jortiz-backen-api.onrender.com/v3/api-docs
+
+---
+
+## 🧪 Testing
+
+El proyecto incluye tests utilizando:
+
+* JUnit 5.
+* Mockito.
+* Spring Boot Test.
+
+Actualmente existen tests unitarios y de integración para diferentes servicios.
+
+La cobertura no es completa. Entre las áreas que no cuentan actualmente con una cobertura específica destacan:
+
+* Controladores REST.
+* Seguridad.
+* Login/logout.
+* Moderación mediante Groq.
+* Guestbook.
+* Subida de imágenes.
+* Configuración OpenAPI/Swagger.
+
+El proyecto no pretende presentar una cobertura de testing completa, sino reflejar el uso de diferentes estrategias de testing dentro del desarrollo Backend.
+
+---
+
+## 🐳 Docker
+
+El proyecto incluye un `Dockerfile` multi-stage basado en:
+
+* Maven.
+* Java 21.
+* Eclipse Temurin 21 Alpine.
+
+La aplicación expone el puerto:
+
+```text
+8080
+```
+
+El repositorio **no contiene actualmente un archivo `docker-compose.yml`**.
+
+---
+
+## 🛠️ Tecnologías
+
+### Backend
+
+* Java 21
+* Spring Boot 4.0.1
+* Spring MVC
+* Spring Security
+* Spring Data JDBC
+* Thymeleaf
+* JdbcTemplate
+* PostgreSQL
+* Lombok
+
+### API
+
+* REST
+* OpenAPI 3.1
+* Springdoc OpenAPI 2.8.5
+* Swagger UI
+
+### IA
+
+* Groq API
+* `RestClient`
+* LLM
+
+### Testing
+
+* JUnit 5
+* Mockito
+* Spring Boot Test
+
+### DevOps / herramientas
+
+* Docker
+* Git
+* GitHub
+* GitHub Actions
+* Render
+
+---
+
+## 🚀 Ejecución local
+
+Para ejecutar el proyecto localmente es necesario configurar una base de datos PostgreSQL y las variables de entorno correspondientes.
+
+Variables principales:
+
+```text
+DB_URL
+DB_USER
+DB_PASSWORD
+GROQ_API_KEY
+PORT
+```
+
+Las credenciales y claves utilizadas por la aplicación se configuran mediante variables de entorno y no se incluyen como valores de producción en la configuración principal del proyecto.
+
+Una vez configuradas las variables, el proyecto puede ejecutarse mediante Maven:
+
+```bash
+./mvnw spring-boot:run
+```
+
+O utilizando el wrapper de Maven correspondiente al sistema operativo.
+
+---
+
+## ☁️ Despliegue
+
+La versión pública actual de la aplicación está desplegada en **Render**.
+
+El repositorio conserva elementos de una etapa anterior de despliegue mediante VPS, pero esa infraestructura ya no representa el despliegue público actual.
+
+El repositorio conserva también un workflow de GitHub Actions correspondiente a una etapa anterior de despliegue mediante VPS; actualmente ese workflow no representa la infraestructura pública utilizada por la aplicación.
+
+---
+
+## 📌 Estado del proyecto
+
+Este repositorio se mantiene como **proyecto técnico y demostrativo**.
+
+Su objetivo actual es servir como reflejo de conocimientos y tecnologías trabajadas en Backend, incluyendo:
+
+* Java.
+* Spring Boot.
+* Arquitectura por capas.
+* APIs REST.
+* Spring Security.
+* PostgreSQL.
+* JDBC.
+* Testing.
+* Docker.
+* OpenAPI.
+* Integración con IA.
+
+No pretende representar necesariamente la arquitectura que utilizaría desde cero para un proyecto nuevo, sino documentar una etapa concreta de aprendizaje y evolución técnica.
+
+---
+
+## 👨‍💻 Autor
+
+**José Antonio Ortiz Sánchez**
+
+Backend Developer especializado en Java y Spring Boot.
+
+* Portfolio: https://jortiz.dev/
+* GitHub: https://github.com/zitor83
