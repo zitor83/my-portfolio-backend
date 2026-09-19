@@ -8,8 +8,8 @@ Backend desarrollado con **Java 21 y Spring Boot 4** como proyecto técnico y de
 
 ## 🌐 Demo
 
-* **Aplicación:** https://jortiz-backen-api.onrender.com
-* **Swagger UI:** https://jortiz-backen-api.onrender.com/swagger-ui/index.html
+* **Aplicación:** https://api.jortiz.dev
+* **Swagger UI:** https://api.jortiz.dev/swagger-ui/index.html
 * **Portfolio principal:** https://jortiz.dev/
 * **Repositorio:** [GitHub](https://github.com/zitor83/my-portfolio-backend)
 
@@ -228,11 +228,11 @@ La API está documentada mediante **OpenAPI 3.1** y **Springdoc OpenAPI 2.8.5**.
 
 La documentación interactiva está disponible en:
 
-https://jortiz-backen-api.onrender.com/swagger-ui/index.html
+https://api.jortiz.dev/swagger-ui/index.html
 
 También se puede consultar el documento OpenAPI directamente:
 
-https://jortiz-backen-api.onrender.com/v3/api-docs
+https://api.jortiz.dev/v3/api-docs
 
 ---
 
