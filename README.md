@@ -353,7 +353,7 @@ La versión pública actual de la aplicación está desplegada en **Render**.
 
 El repositorio conserva elementos de una etapa anterior de despliegue mediante VPS, pero esa infraestructura ya no representa el despliegue público actual.
 
-El repositorio conserva también un workflow de GitHub Actions correspondiente a una etapa anterior de despliegue mediante VPS; actualmente ese workflow no representa la infraestructura pública utilizada por la aplicación.
+Render despliega automáticamente cada commit en la rama `main`.
 
 ---
 
