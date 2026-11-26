@@ -14,6 +14,11 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+import java.util.List;
 
 @Configuration
 @EnableWebSecurity
@@ -25,6 +30,9 @@ public class WebSecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
+                // 0. CORS: permite que el frontend (jortiz.dev) lea la API pública desde el navegador.
+                .cors(Customizer.withDefaults())
+
                 // 1. Deshabilitamos CSRF SOLAMENTE para las rutas de la API REST.
                 // Mantenemos CSRF activado para tu panel de administración web por seguridad.
                 .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
@@ -66,6 +74,22 @@ public class WebSecurityConfig {
                 .httpBasic(Customizer.withDefaults());
 
         return http.build();
+    }
+
+    /**
+     * CORS solo para la API REST: lectura (GET) desde el dominio del portfolio.
+     * Sin allowCredentials, así que el navegador no envía cookies ni credenciales.
+     */
+    @Bean
+    public CorsConfigurationSource corsConfigurationSource() {
+        CorsConfiguration config = new CorsConfiguration();
+        config.setAllowedOrigins(List.of("https://www.jortiz.dev", "https://jortiz.dev"));
+        config.setAllowedMethods(List.of("GET"));
+        config.setMaxAge(3600L);
+
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.registerCorsConfiguration("/api/**", config);
+        return source;
     }
 
     protected void configure(AuthenticationManagerBuilder auth) throws Exception {
