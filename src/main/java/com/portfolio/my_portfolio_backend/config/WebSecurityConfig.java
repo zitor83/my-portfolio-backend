@@ -2,6 +2,7 @@ package com.portfolio.my_portfolio_backend.config;
 
 import com.portfolio.my_portfolio_backend.service.IUserDetailsService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -83,11 +84,13 @@ public class WebSecurityConfig {
     /**
      * CORS solo para la API REST: lectura (GET) desde el dominio del portfolio.
      * Sin allowCredentials, así que el navegador no envía cookies ni credenciales.
+     * Para probar en local: --app.cors.allowed-origins=http://localhost:8000
      */
     @Bean
-    public CorsConfigurationSource corsConfigurationSource() {
+    public CorsConfigurationSource corsConfigurationSource(
+            @Value("${app.cors.allowed-origins:https://www.jortiz.dev,https://jortiz.dev}") List<String> allowedOrigins) {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(List.of("https://www.jortiz.dev", "https://jortiz.dev"));
+        config.setAllowedOrigins(allowedOrigins);
         config.setAllowedMethods(List.of("GET"));
         config.setMaxAge(3600L);
 
