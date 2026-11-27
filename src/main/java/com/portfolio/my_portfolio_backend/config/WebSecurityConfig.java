@@ -14,6 +14,8 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
+import com.portfolio.my_portfolio_backend.timing.SecurityTimingMarkerFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -71,7 +73,9 @@ public class WebSecurityConfig {
                 )
                 // 3. Añadimos HTTP Basic para que Postman y otros clientes puedan
                 // autenticarse en la API enviando las credenciales en la cabecera
-                .httpBasic(Customizer.withDefaults());
+                .httpBasic(Customizer.withDefaults())
+                // 4. Marca el final de la cadena de seguridad para la cabecera Server-Timing
+                .addFilterAfter(new SecurityTimingMarkerFilter(), AuthorizationFilter.class);
 
         return http.build();
     }
